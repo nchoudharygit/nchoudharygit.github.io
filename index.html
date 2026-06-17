@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neha Choudhary — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f12;
+    --surface: #14171c;
+    --surface2: #1c2028;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8eaed;
+    --muted: #8b9299;
+    --accent: #4ade80;
+    --accent2: #22d3ee;
+    --tag-bg: rgba(74,222,128,0.08);
+    --tag-color: #4ade80;
+    --radius: 10px;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Sections */
+  section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    padding-top: 6rem;
+    padding-bottom: 5rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0f12;
+  }
+  .btn-primary:hover { background: #22c55e; text-decoration: none; color: #0d0f12; }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); text-decoration: none; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text);
+    font-family: var(--mono);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Section headers */
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* Skills */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border2); }
+  .skill-category {
+    font-size: 11px;
+    color: var(--accent);
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--tag-bg);
+    color: var(--tag-color);
+    font-family: var(--mono);
+  }
+  .tag.blue {
+    background: rgba(34,211,238,0.08);
+    color: var(--accent2);
+  }
+  .tag.gray {
+    background: rgba(139,146,153,0.1);
+    color: var(--muted);
+  }
+
+  /* Projects */
+  .project-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--border2); }
+  .project-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 1rem; margin-bottom: 0.75rem;
+  }
+  .project-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .project-link {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .project-link:hover {
+    color: var(--accent2);
+    border-color: var(--accent2);
+    text-decoration: none;
+  }
+  .project-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Experience */
+  .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+  .exp-item {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--border);
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .exp-role {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .exp-company {
+    color: var(--accent2);
+    font-size: 14px;
+  }
+  .exp-duration {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 2px 0 0.75rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 3px 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* Certifications */
+  .cert-card {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .cert-icon {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    background: rgba(74,222,128,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .cert-name { font-weight: 600; font-size: 14px; }
+  .cert-meta { font-size: 13px; color: var(--muted); }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .contact-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--border2); }
+  .contact-label { font-size: 11px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-value { font-size: 14px; color: var(--accent2); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2rem;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3.5rem 1rem; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">neha.choudhary</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">// available for opportunities</div>
+  <h1>Backend Engineer<br>building <span>systems</span> that scale.</h1>
+  <p class="hero-desc">
+    9+ years of experience designing and shipping PHP/backend systems — with deep expertise in Laravel, CodeIgniter, REST APIs, and cloud infrastructure on AWS.
+  </p>
+  <div class="hero-cta">
+    <a href="mailto:cneha1904@gmail.com" class="btn btn-primary">Get in touch</a>
+    <a href="#projects" class="btn btn-outline">View projects</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Years of experience</div>
+    </div>
+    <div>
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Years in PHP/Backend</div>
+    </div>
+    <div>
+      <div class="stat-num">AWS</div>
+      <div class="stat-label">Certified Cloud Practitioner</div>
+    </div>
+    <div>
+      <div class="stat-num">Pune</div>
+      <div class="stat-label">India · Open to remote</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-eyebrow">// expertise</div>
+    <h2>Technical skills</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <div class="skill-category">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">PHP</span>
+        <span class="tag">Python</span>
+        <span class="tag gray">Bash</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Frameworks</div>
+      <div class="skill-tags">
+        <span class="tag">Laravel</span>
+        <span class="tag">CodeIgniter</span>
+        <span class="tag gray">Flask</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Cloud / AWS</div>
+      <div class="skill-tags">
+        <span class="tag blue">EC2</span>
+        <span class="tag blue">ECS</span>
+        <span class="tag blue">RDS</span>
+        <span class="tag blue">S3</span>
+        <span class="tag blue">IAM</span>
+        <span class="tag blue">ALB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">DevOps</div>
+      <div class="skill-tags">
+        <span class="tag">Docker</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag gray">Jenkins</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Databases</div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag gray">Redis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Observability</div>
+      <div class="skill-tags">
+        <span class="tag blue">CloudWatch</span>
+        <span class="tag blue">New Relic</span>
+        <span class="tag gray">Prometheus</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-eyebrow">// portfolio</div>
+    <h2>Projects</h2>
+  </div>
+  <div class="project-list">
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-name">Notely App — Cloud-native note management</div>
+        <a href="https://github.com/cneha1904" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <p class="project-desc">
+        Full-stack PHP application deployed on AWS ECS Fargate with automated CI/CD. Infrastructure provisioned entirely with Terraform — includes remote state via S3/DynamoDB, secrets managed through AWS Secrets Manager, and traffic routed through an Application Load Balancer connected to an RDS MySQL database.
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">ECS Fargate</span>
+        <span class="tag blue">RDS</span>
+        <span class="tag blue">ALB</span>
+        <span class="tag blue">Secrets Manager</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag blue">S3</span>
+        <span class="tag blue">DynamoDB</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-name">Shipyard App — EC2 deployment pipeline</div>
+        <a href="https://github.com/cneha1904" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <p class="project-desc">
+        Containerized application deployed to EC2 via ECR with automated monitoring and alerting. Infrastructure as code with Terraform, custom CloudWatch metrics, SNS alerting, and IAM roles following least-privilege principles.
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">EC2</span>
+        <span class="tag blue">ECR</span>
+        <span class="tag blue">IAM</span>
+        <span class="tag blue">CloudWatch</span>
+        <span class="tag blue">SNS</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-header">
+    <div class="section-eyebrow">// history</div>
+    <h2>Work experience</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-role">Software Engineer</div>
+      <div class="exp-company">Entrata India Pvt. Ltd.</div>
+      <div class="exp-duration">Jun 2021 – Jan 2024 · Pune</div>
+      <ul class="exp-bullets">
+        <li>Built and maintained backend modules in a custom PHP framework serving property management workflows</li>
+        <li>Developed RESTful APIs integrated with third-party payment and reporting services</li>
+        <li>Worked with Docker and CI/CD pipelines for deployment automation</li>
+        <li>Contributed to database design and query optimisation on MySQL/PostgreSQL</li>
+        <li>Collaborated with cross-functional teams on feature delivery across 3 product areas</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-role">PHP Developer</div>
+      <div class="exp-company">Serenatics</div>
+      <div class="exp-duration">2016 – 2020 · Pune</div>
+      <ul class="exp-bullets">
+        <li>Developed web applications using Laravel and CodeIgniter for clients across e-commerce and services sectors</li>
+        <li>Designed MySQL schemas, wrote stored procedures, and optimised slow queries</li>
+        <li>Delivered REST APIs consumed by mobile front-ends</li>
+        <li>Led a team of 2 junior developers and managed task allocation and code review</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-role">DevOps & Cloud Upskilling — Independent project work</div>
+      <div class="exp-company">Self-directed</div>
+      <div class="exp-duration">Feb 2024 – Present</div>
+      <ul class="exp-bullets">
+        <li>Built and deployed two cloud-native projects (Notely App, Shipyard App) on AWS from scratch</li>
+        <li>Attained AWS Certified Cloud Practitioner (valid 2026–2029)</li>
+        <li>Practised Terraform, GitHub Actions, Docker, Kubernetes, and Python/boto3</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Certifications -->
+<section id="certifications">
+  <div class="section-header">
+    <div class="section-eyebrow">// credentials</div>
+    <h2>Certifications</h2>
+  </div>
+  <div class="cert-card">
+    <div class="cert-icon">☁️</div>
+    <div>
+      <div class="cert-name">AWS Certified Cloud Practitioner</div>
+      <div class="cert-meta">Amazon Web Services · Valid 2026 – 2029</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-eyebrow">// reach out</div>
+    <h2>Contact</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-label">Email</div>
+      <div class="contact-value"><a href="mailto:cneha1904@gmail.com">cneha1904@gmail.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Location</div>
+      <div class="contact-value" style="color: var(--text);">Pune, India</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">GitHub</div>
+      <div class="contact-value"><a href="https://github.com/cneha1904" target="_blank">github.com/cneha1904</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-value"><a href="https://linkedin.com/in/nehachoudhary" target="_blank">linkedin.com/in/nehachoudhary</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color: var(--accent);">Neha Choudhary</span> · Backend Engineer · Pune, India · 2025
+</footer>
+
+</body>
+</html>
